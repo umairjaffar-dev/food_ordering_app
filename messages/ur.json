@@ -1,0 +1,102 @@
+{
+  "common": {
+    "appName": "شاہ جی فوڈز"
+  },
+  "nav": {
+    "home": "ہوم",
+    "menu": "مینو",
+    "cart": "کارٹ",
+    "orders": "آرڈرز",
+    "account": "اکاؤنٹ",
+    "login": "لاگ ان",
+    "changeBranch": "برانچ تبدیل کریں"
+  },
+  "home": {
+    "title": "کچھ اچھا کھانے کا دل ہے؟",
+    "subtitle": "ہم آپ کی قریب ترین برانچ تلاش کریں گے تاکہ آپ کو صحیح مینو اور قیمتیں نظر آئیں۔",
+    "locating": "آپ کی قریب ترین برانچ تلاش کی جا رہی ہے...",
+    "detected": "آرڈر اس برانچ سے",
+    "distanceAway": "کلومیٹر دور",
+    "continueToMenu": "مینو کی طرف جائیں",
+    "chooseManually": "خود برانچ منتخب کریں",
+    "locationDenied": "ہم آپ کا محل وقوع حاصل نہیں کر سکے۔ براہ کرم نیچے سے برانچ منتخب کریں۔",
+    "selectBranchList": "برانچ منتخب کریں",
+    "heroTitle": "بھوک لگی ہے؟ ہم حاضر ہیں۔",
+    "heroSubtitle": "تازہ بی بی کیو، فاسٹ فوڈ اور مزید آپ کی قریب ترین برانچ سے۔",
+    "deliverFrom": "ڈیلیوری برانچ",
+    "selectBranch": "برانچ منتخب کریں",
+    "popularPicks": "مقبول ڈشز",
+    "viewFullMenu": "مکمل مینو دیکھیں",
+    "categories": "اقسام",
+    "noBranchTitle": "آرڈر شروع کرنے کے لیے برانچ منتخب کریں",
+    "noBranchSubtitle": "ہم آپ کے علاقے کے مطابق صحیح مینو اور قیمتیں دکھائیں گے۔"
+  },
+  "categoryLabels": {
+    "BBQ": "بی بی کیو",
+    "FAST_FOOD": "فاسٹ فوڈ",
+    "DRINKS": "مشروبات",
+    "DESSERTS": "میٹھائی",
+    "RICE": "چاول"
+  },
+  "branchModal": {
+    "title": "اپنی برانچ منتخب کریں",
+    "searchPlaceholder": "علاقے یا برانچ کا نام تلاش کریں"
+  },
+  "menu": {
+    "title": "مینو",
+    "searchPlaceholder": "ڈشز تلاش کریں...",
+    "allCategories": "تمام",
+    "outOfStock": "دستیاب نہیں",
+    "addToCart": "شامل کریں",
+    "noBranchSelected": "ابھی تک کوئی برانچ منتخب نہیں کی گئی۔",
+    "selectBranchCta": "پہلے برانچ منتخب کریں"
+  },
+  "cart": {
+    "title": "آپ کا کارٹ",
+    "empty": "آپ کا کارٹ خالی ہے۔",
+    "subtotal": "ذیلی مجموعہ",
+    "checkout": "چیک آؤٹ کی طرف جائیں",
+    "backToMenu": "مینو پر واپس جائیں",
+    "remove": "ہٹائیں"
+  },
+  "checkout": {
+    "title": "چیک آؤٹ",
+    "customerName": "پورا نام",
+    "phone": "فون نمبر",
+    "address": "ڈیلیوری ایڈریس",
+    "pinDrop": "اپنے صحیح مقام کی تصدیق کے لیے پن لگائیں",
+    "paymentMethod": "ادائیگی کا طریقہ",
+    "cod": "کیش آن ڈیلیوری",
+    "card": "کارڈ / والٹ",
+    "cardComingSoon": "(v1.1 میں آ رہا ہے)",
+    "orderSummary": "آرڈر کا خلاصہ",
+    "deliveryFee": "ڈیلیوری فیس",
+    "total": "کل رقم",
+    "placeOrder": "آرڈر دیں"
+  },
+  "orders": {
+    "title": "آرڈر کی تاریخ",
+    "empty": "آپ نے ابھی تک کوئی آرڈر نہیں دیا۔",
+    "reorder": "دوبارہ آرڈر کریں",
+    "viewOrder": "آرڈر دیکھیں",
+    "total": "کل رقم"
+  },
+  "tracking": {
+    "orderId": "آرڈر",
+    "status": {
+      "RECEIVED": "موصول ہوا",
+      "PREPARING": "تیار ہو رہا ہے",
+      "ON_WAY": "راستے میں",
+      "DELIVERED": "پہنچ گیا"
+    },
+    "simulateNext": "اگلا اسٹیٹس دکھائیں (ڈیمو)",
+    "eta": "متوقع وقت",
+    "riderLocation": "رائیڈر کا مقام"
+  },
+  "account": {
+    "title": "میرا اکاؤنٹ",
+    "savedAddresses": "محفوظ شدہ پتے",
+    "addAddress": "پتہ شامل کریں",
+    "guest": "مہمان کسٹمر"
+  }
+}

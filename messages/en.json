@@ -1,0 +1,102 @@
+{
+  "common": {
+    "appName": "Shah G Foods"
+  },
+  "nav": {
+    "home": "Home",
+    "menu": "Menu",
+    "cart": "Cart",
+    "orders": "Orders",
+    "account": "Account",
+    "login": "Log In",
+    "changeBranch": "Change Branch"
+  },
+  "home": {
+    "title": "Craving something good?",
+    "subtitle": "We'll find your nearest branch so you see the right menu and prices.",
+    "locating": "Finding your nearest branch...",
+    "detected": "Ordering from",
+    "distanceAway": "km away",
+    "continueToMenu": "Continue to Menu",
+    "chooseManually": "Choose a branch manually",
+    "locationDenied": "We couldn't access your location. Please pick a branch below.",
+    "selectBranchList": "Select a branch",
+    "heroTitle": "Hungry? We got you.",
+    "heroSubtitle": "Fresh BBQ, fast food & more delivered from your nearest branch.",
+    "deliverFrom": "Deliver from",
+    "selectBranch": "Select branch",
+    "popularPicks": "Popular Picks",
+    "viewFullMenu": "View Full Menu",
+    "categories": "Categories",
+    "noBranchTitle": "Choose a branch to start ordering",
+    "noBranchSubtitle": "We'll show you the right menu and prices for your area."
+  },
+  "categoryLabels": {
+    "BBQ": "BBQ",
+    "FAST_FOOD": "Fast Food",
+    "DRINKS": "Drinks",
+    "DESSERTS": "Desserts",
+    "RICE": "Rice"
+  },
+  "branchModal": {
+    "title": "Choose your branch",
+    "searchPlaceholder": "Search by area or branch name"
+  },
+  "menu": {
+    "title": "Menu",
+    "searchPlaceholder": "Search dishes...",
+    "allCategories": "All",
+    "outOfStock": "Out of Stock",
+    "addToCart": "Add",
+    "noBranchSelected": "No branch selected yet.",
+    "selectBranchCta": "Select a branch first"
+  },
+  "cart": {
+    "title": "Your Cart",
+    "empty": "Your cart is empty.",
+    "subtotal": "Subtotal",
+    "checkout": "Proceed to Checkout",
+    "backToMenu": "Back to Menu",
+    "remove": "Remove"
+  },
+  "checkout": {
+    "title": "Checkout",
+    "customerName": "Full Name",
+    "phone": "Phone Number",
+    "address": "Delivery Address",
+    "pinDrop": "Drop a pin to confirm your exact location",
+    "paymentMethod": "Payment Method",
+    "cod": "Cash on Delivery",
+    "card": "Card / Wallet",
+    "cardComingSoon": "(Coming in v1.1)",
+    "orderSummary": "Order Summary",
+    "deliveryFee": "Delivery Fee",
+    "total": "Total",
+    "placeOrder": "Place Order"
+  },
+  "orders": {
+    "title": "Order History",
+    "empty": "You haven't placed any orders yet.",
+    "reorder": "Reorder",
+    "viewOrder": "View Order",
+    "total": "Total"
+  },
+  "tracking": {
+    "orderId": "Order",
+    "status": {
+      "RECEIVED": "Received",
+      "PREPARING": "Preparing",
+      "ON_WAY": "On the Way",
+      "DELIVERED": "Delivered"
+    },
+    "simulateNext": "Simulate Next Status (Demo)",
+    "eta": "ETA",
+    "riderLocation": "Rider Location"
+  },
+  "account": {
+    "title": "My Account",
+    "savedAddresses": "Saved Addresses",
+    "addAddress": "Add Address",
+    "guest": "Guest Customer"
+  }
+}

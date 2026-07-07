@@ -32,6 +32,11 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# socket-server (separate Node app)
+socket-server/node_modules
+socket-server/dist
 
 # vercel
 .vercel

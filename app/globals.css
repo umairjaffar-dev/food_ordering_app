@@ -1,8 +1,10 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f7fbfa;
+  --foreground: #0f2a24;
+  --brand-from: #059669; /* emerald-600 */
+  --brand-to: #0d9488; /* teal-600 */
 }
 
 @theme inline {
@@ -14,13 +16,89 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #06120f;
+    --foreground: #ecfdf5;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+/* LanguageSync (app/providers.tsx) sets <html lang="ur"> when Urdu is active.
+   Nastaliq script needs noticeably more line-height than Latin/Naskh text or
+   its loops and descenders visually clip against the line above/below and
+   against rounded pill/card edges. Tailwind's text-size utilities (text-sm,
+   text-xs, ...) set their own explicit line-height on each element, which
+   overrides anything inherited from `body` — so this has to be reapplied
+   with !important on every element, not just declared once higher up. */
+html[lang="ur"] body {
+  font-family: var(--font-noto-nastaliq), "Noto Nastaliq Urdu", serif;
+}
+
+html[lang="ur"] * {
+  line-height: 2 !important;
+}
+
+/* For the odd bit of Urdu text (like the language toggle's own label) that
+   needs to render in Nastaliq even before <html lang="ur"> is applied. */
+.font-nastaliq {
+  font-family: var(--font-noto-nastaliq), "Noto Nastaliq Urdu", serif;
+}
+
+/* Brand gradient, reused for CTAs, hero banners, and active states. */
+.brand-gradient {
+  background-image: linear-gradient(135deg, var(--brand-from), var(--brand-to));
+}
+
+/* Hides scrollbars on horizontally-scrollable chip rows without losing scroll. */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes overlay-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sheet-slide-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes modal-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-overlay-fade-in {
+  animation: overlay-fade-in 0.2s ease-out;
+}
+
+.animate-sheet-slide-up {
+  animation: sheet-slide-up 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.animate-modal-pop-in {
+  animation: modal-pop-in 0.18s ease-out;
 }
