@@ -18,7 +18,9 @@ export async function fetchBranches(): Promise<Branch[]> {
   return BRANCHES.filter((b) => b.isActive);
 }
 
-export async function fetchMenuItemsByBranch(branchId: string): Promise<MenuItem[]> {
+export async function fetchMenuItemsByBranch(
+  branchId: string,
+): Promise<MenuItem[]> {
   await networkDelay();
   return MENU_ITEMS.filter((item) => item.branchId === branchId);
 }

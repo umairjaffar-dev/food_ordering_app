@@ -13,7 +13,7 @@ function resolvePath(source: Record<string, unknown>, path: string): string {
         typeof acc === "object" && acc !== null
           ? (acc as Record<string, unknown>)[key]
           : undefined,
-      source
+      source,
     );
 
   return typeof value === "string" ? value : path;
@@ -36,7 +36,7 @@ export function useTranslation() {
 export function pickLocalized<T extends string>(
   language: "en" | "ur",
   english: T,
-  urdu: T
+  urdu: T,
 ): T {
   return language === "ur" ? urdu : english;
 }

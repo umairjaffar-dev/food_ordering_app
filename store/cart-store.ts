@@ -25,7 +25,7 @@ export const useCartStore = create<CartState>()(
         // different branch starts a fresh cart, same as most food delivery apps.
         if (branchId && branchId !== menuItem.branchId) {
           const confirmed = window.confirm(
-            "Your cart has items from a different branch. Starting a new cart will clear it. Continue?"
+            "Your cart has items from a different branch. Starting a new cart will clear it. Continue?",
           );
           if (!confirmed) return;
           set({ items: [], branchId: menuItem.branchId });
@@ -38,7 +38,7 @@ export const useCartStore = create<CartState>()(
             items: items.map((item) =>
               item.menuItemId === menuItem.id
                 ? { ...item, quantity: item.quantity + 1 }
-                : item
+                : item,
             ),
           });
           return;
@@ -73,7 +73,7 @@ export const useCartStore = create<CartState>()(
         }
         set((state) => ({
           items: state.items.map((item) =>
-            item.menuItemId === menuItemId ? { ...item, quantity } : item
+            item.menuItemId === menuItemId ? { ...item, quantity } : item,
           ),
         }));
       },
@@ -84,8 +84,8 @@ export const useCartStore = create<CartState>()(
       // "Cart persists across page reloads" (FR-C3) -> localStorage, not sessionStorage.
       name: "sjf-cart",
       storage: createJSONStorage(() => localStorage),
-    }
-  )
+    },
+  ),
 );
 
 export function getCartSubtotal(items: CartItem[]): number {
