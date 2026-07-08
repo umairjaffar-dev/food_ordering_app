@@ -1,30 +1,160 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   DESIGN SYSTEM — Shah G Foods
+   Dark, warm, spice-market palette. This file is the single source of truth
+   for color, type, and spacing tokens. Tailwind v4 has no tailwind.config.js —
+   every token below is declared as a CSS variable, then re-declared inside
+   `@theme` so Tailwind generates matching utility classes automatically
+   (e.g. `--color-accent` -> `bg-accent`, `text-accent`, `border-accent`, ...).
+   ========================================================================== */
+
 :root {
-  --background: #f7fbfa;
-  --foreground: #0f2a24;
-  --brand-from: #059669; /* emerald-600 */
-  --brand-to: #0d9488; /* teal-600 */
+  /* ---- Color: base surfaces -------------------------------------------
+     Three-step elevation system. Never use plain black/white — everything
+     is tinted warm (brown/charcoal undertone) to avoid the "generic dark
+     mode" look. */
+  --background: #16130f; /* page background — the darkest layer */
+  --surface: #211b15; /* cards, modals, sheets — sits "on top of" background */
+  --border: #33291f; /* dividers, card outlines — subtle, not a hard line */
+
+  /* ---- Color: text -------------------------------------------------------
+     Named `--foreground*` (not `--text-*`) so the generated Tailwind
+     utilities read `text-foreground` / `text-foreground-muted` instead of
+     the awkward doubled-up `text-text-primary`. */
+  --foreground: #f5efe6; /* primary text — headings, body copy, prices */
+  --foreground-muted: #a99c8d; /* secondary text — captions, timestamps, helper copy */
+
+  /* ---- Color: accents ----------------------------------------------------
+     Only two accent colors exist on purpose. `accent` carries almost all
+     interactive weight (buttons, links, active nav, selected states).
+     `accent-secondary` is intentionally rare — ratings, badges, "new" tags —
+     never a primary CTA, or it stops feeling special. */
+  --accent: #c65b2e; /* tandoori/terracotta — primary CTA color */
+  --accent-secondary: #e8a33d; /* turmeric gold — sparing use only */
+
+  /* Hover/pressed shades are *derived* from --accent via color-mix(), not
+     new hand-picked hex values — keeps every interactive state provably
+     related to the single source-of-truth accent color. */
+  --accent-hover: color-mix(in srgb, var(--accent) 88%, white);
+  --accent-active: color-mix(in srgb, var(--accent) 85%, black);
+
+  /* ---- Color: status -------------------------------------------------
+     `success` is reserved. It exists ONLY for the "Delivered" order status
+     (and equivalent "done/confirmed" states) — never as a general-purpose
+     UI green, so it keeps its meaning as a status signal. */
+  --success: #4c9a6a;
+
+  /* `danger` is reserved the same way `success` is — destructive actions
+     only (remove-from-cart, delete address, etc.), never decorative. Warm
+     red rather than a cold pure red so it doesn't clash with the palette. */
+  --danger: #d1533f;
+
+  /* Measured constant, not a computed value: Header's actual rendered
+     height (logo + branch bar + py-3 padding). Used by MenuBrowser to
+     offset its own sticky filter bar so it stacks below the sticky header
+     instead of underneath/behind it. There's no way to derive this from a
+     single shared token without JS measurement (ResizeObserver) — if
+     Header's padding/content ever changes height, this needs a manual
+     update to match, since nothing enforces the two staying in sync. */
+  --header-h: 57px;
 }
 
 @theme inline {
+  /* Surfaces */
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+
+  /* Text */
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-foreground-muted: var(--foreground-muted);
+
+  /* Accents */
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-active: var(--accent-active);
+  --color-accent-secondary: var(--accent-secondary);
+
+  /* Status (reserved — see comments on --success/--danger above) */
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+
+  /* ---- Typography: font families ---------------------------------------
+     Loaded via next/font/google in app/layout.tsx, exposed here as the
+     `--font-*` variables that font loader generates. Mapping them under
+     `--font-*` makes Tailwind generate `font-display` / `font-body` /
+     `font-nastaliq` utility classes. */
+  --font-display: var(--font-fraunces), Georgia, serif; /* headings — warmth & character */
+  --font-body: var(--font-inter), Arial, Helvetica, sans-serif; /* body copy — clean & readable */
+  --font-nastaliq: var(--font-noto-nastaliq), "Noto Nastaliq Urdu", serif; /* Urdu (dir="rtl") */
+
+  /* ---- Typography: type scale --------------------------------------------
+     Each entry bundles size + line-height + weight into ONE utility class
+     (Tailwind v4's `--text-*--line-height` / `--font-weight` sub-variable
+     syntax), so e.g. `<h1 class="font-display text-h1">` gets 40px/700 with
+     a sensible line-height in a single class — no separate `font-bold`
+     needed. Line-heights weren't specified in the brief; chosen as sensible
+     defaults (tighter for large display sizes, looser for small text). */
+  --text-h1: 40px;
+  --text-h1--line-height: 1.15;
+  --text-h1--font-weight: 700;
+
+  --text-h2: 28px;
+  --text-h2--line-height: 1.2;
+  --text-h2--font-weight: 700;
+
+  --text-h3: 20px;
+  --text-h3--line-height: 1.3;
+  --text-h3--font-weight: 600;
+
+  --text-body: 16px;
+  --text-body--line-height: 1.5;
+  --text-body--font-weight: 400;
+
+  --text-caption: 13px;
+  --text-caption--line-height: 1.4;
+  --text-caption--font-weight: 500;
+
+  /* ---- Spacing scale -----------------------------------------------------
+     Tailwind v4's default spacing scale is `--spacing * N` (4px steps), so
+     the numeric utilities (p-1=4px, p-2=8px, p-3=12px, p-4=16px, p-6=24px,
+     p-8=32px, p-12=48px) already land exactly on 4/8/12/16/24/32/48 — no
+     override needed there. These named aliases are added on top purely for
+     readability in places semantic naming reads better than a bare number
+     (e.g. `gap-md` vs `gap-3`). Both forms resolve to the same pixel values;
+     pick one convention per component and stay consistent.
+     NOTE: Tailwind can't forbid *arbitrary* values (e.g. `p-[10px]`) via
+     theme config alone — that discipline has to be a code-review habit (or
+     enforced later with an ESLint rule) since v4 computes the numeric scale
+     dynamically rather than from an enumerable list. */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 24px;
+  --spacing-2xl: 32px;
+  --spacing-3xl: 48px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #06120f;
-    --foreground: #ecfdf5;
-  }
-}
+/* ==========================================================================
+   Base element defaults — applies the type system without touching any
+   individual page/component.
+   ========================================================================== */
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
 }
 
 /* LanguageSync (app/providers.tsx) sets <html lang="ur"> when Urdu is active.
@@ -35,7 +165,7 @@ body {
    overrides anything inherited from `body` — so this has to be reapplied
    with !important on every element, not just declared once higher up. */
 html[lang="ur"] body {
-  font-family: var(--font-noto-nastaliq), "Noto Nastaliq Urdu", serif;
+  font-family: var(--font-nastaliq);
 }
 
 html[lang="ur"] * {
@@ -43,14 +173,39 @@ html[lang="ur"] * {
 }
 
 /* For the odd bit of Urdu text (like the language toggle's own label) that
-   needs to render in Nastaliq even before <html lang="ur"> is applied. */
+   needs to render in Nastaliq even before <html lang="ur"> is applied.
+   (Tailwind also auto-generates an equivalent `font-nastaliq` utility from
+   the `--font-nastaliq` theme token above — this class is kept only for
+   any code that already references it directly.) */
 .font-nastaliq {
-  font-family: var(--font-noto-nastaliq), "Noto Nastaliq Urdu", serif;
+  font-family: var(--font-nastaliq);
 }
 
-/* Brand gradient, reused for CTAs, hero banners, and active states. */
+/* Brand gradient, reused for CTAs and active states. Repointed from the old
+   emerald/teal palette to the new tandoori/turmeric accents — every
+   component already using `.brand-gradient` re-skins automatically, with no
+   component file touched. */
 .brand-gradient {
-  background-image: linear-gradient(135deg, var(--brand-from), var(--brand-to));
+  background-image: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+}
+
+/* Hero banner glow. --hero-glow-x flips under [dir="rtl"] so the glow stays
+   anchored under the corner illustration instead of always sitting on the
+   physical right edge. See HomeStorefront's hero section for the reasoning
+   on the specific color-mix/stop percentages used here. */
+:root {
+  --hero-glow-x: 85%;
+}
+html[dir="rtl"] {
+  --hero-glow-x: 15%;
+}
+.hero-glow {
+  background-image: radial-gradient(
+    140% 160% at var(--hero-glow-x) 10%,
+    color-mix(in srgb, var(--accent) 48%, transparent) 0%,
+    transparent 60%
+  );
+  background-color: var(--background);
 }
 
 /* Hides scrollbars on horizontally-scrollable chip rows without losing scroll. */

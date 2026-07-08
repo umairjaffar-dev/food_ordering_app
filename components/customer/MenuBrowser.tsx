@@ -1,13 +1,17 @@
 "use client";
 
-import { Search } from "lucide-react";
-import { useMemo, useState } from "react";
+import { Search, LayoutGrid, SearchX, type LucideIcon } from "lucide-react";
+import { forwardRef, useMemo, useRef, useState } from "react";
+import type { KeyboardEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { fetchMenuItemsByBranch } from "@/lib/mock-data/api";
 import { useBranchStore } from "@/store/branch-store";
 import { useTranslation, pickLocalized } from "@/lib/i18n";
 import { MenuItemCard } from "@/components/customer/MenuItemCard";
+import { MenuGridSkeleton } from "@/components/customer/MenuItemCardSkeleton";
+import { EmptyState } from "@/components/shared/EmptyState";
+import { CATEGORY_ICONS } from "@/lib/category-icons";
 import type { MenuCategory } from "@/types/menu";
 
 const CATEGORIES: MenuCategory[] = ["BBQ", "FAST_FOOD", "DRINKS", "DESSERTS", "RICE"];
@@ -43,45 +47,107 @@ export function MenuBrowser() {
     });
   }, [items, activeCategory, search, language]);
 
+  // "ALL" plus the real categories, in the exact order they're rendered as
+  // tabs below — index-matched with `tabRefs` for the roving-tabindex pattern.
+  const tabOrder: (MenuCategory | "ALL")[] = ["ALL", ...CATEGORIES];
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  /**
+   * Accessibility: the category row follows the WAI-ARIA "Tabs" pattern
+   * (role="tablist" / role="tab" + aria-selected, roving tabindex). Only the
+   * active tab is in the regular Tab order (tabIndex 0); the rest are -1, so
+   * pressing Tab once lands on the selected category instead of forcing
+   * users to tab through all five. Once focus is inside the list, ArrowLeft/
+   * ArrowRight/Home/End move focus between tabs, matching how native tabs
+   * and screen readers expect this widget to behave — plain Tab/Shift+Tab
+   * would otherwise be the only way through, which is slow with more
+   * categories and doesn't match assistive-tech users' expectations for a
+   * tablist. The result grid is marked as the tab panel these tabs control
+   * (aria-controls + role="tabpanel"), so a screen reader announces that
+   * selecting a tab updates that region.
+   */
+  function focusTab(index: number) {
+    const wrapped = (index + tabOrder.length) % tabOrder.length;
+    tabRefs.current[wrapped]?.focus();
+  }
+
+  function handleTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      focusTab(index + 1);
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      focusTab(index - 1);
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      focusTab(0);
+    } else if (event.key === "End") {
+      event.preventDefault();
+      focusTab(tabOrder.length - 1);
+    }
+  }
+
   return (
     <div className="mx-auto max-w-6xl">
-      <div className="sticky top-14.25 z-10 bg-neutral-50/95 px-4 pt-4 pb-3 backdrop-blur sm:px-6 dark:bg-neutral-950/95">
-        <h1 className="mb-3 text-xl font-extrabold text-neutral-900 dark:text-white">
-          {t("menu.title")}
-        </h1>
+      <div className="sticky top-[var(--header-h)] z-10 border-b border-border bg-background/95 px-4 pt-4 pb-3 backdrop-blur sm:px-6">
+        <h1 className="text-h3 mb-3 text-foreground">{t("menu.title")}</h1>
 
         <div className="relative mb-3">
-          <Search size={18} className="absolute top-1/2 inset-s-3.5 -translate-y-1/2 text-neutral-400" />
+          <Search size={18} className="absolute top-1/2 inset-s-3 -translate-y-1/2 text-foreground-muted" />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t("menu.searchPlaceholder")}
-            className="w-full rounded-full border border-neutral-200 bg-white py-2.5 ps-10 pe-4 text-sm outline-none transition focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 sm:max-w-sm dark:border-neutral-700 dark:bg-neutral-900"
+            className="w-full rounded-full border border-border bg-surface py-2.5 ps-10 pe-4 text-sm text-foreground outline-none transition placeholder:text-foreground-muted focus:border-accent focus:ring-2 focus:ring-accent/20 sm:max-w-sm"
           />
         </div>
 
-        <div className="scrollbar-hide flex gap-2 overflow-x-auto pb-1">
+        <div
+          role="tablist"
+          aria-label={t("menu.categoryFilterLabel")}
+          aria-orientation="horizontal"
+          className="scrollbar-hide flex gap-3 overflow-x-auto pb-1"
+        >
           <CategoryChip
+            ref={(el) => {
+              tabRefs.current[0] = el;
+            }}
+            icon={LayoutGrid}
             label={t("menu.allCategories")}
             active={activeCategory === "ALL"}
             onClick={() => setActiveCategory("ALL")}
+            onKeyDown={(event) => handleTabKeyDown(event, 0)}
           />
-          {CATEGORIES.map((category) => (
+          {CATEGORIES.map((category, index) => (
             <CategoryChip
               key={category}
+              ref={(el) => {
+                tabRefs.current[index + 1] = el;
+              }}
+              icon={CATEGORY_ICONS[category]}
               label={t(`categoryLabels.${category}`)}
               active={activeCategory === category}
               onClick={() => setActiveCategory(category)}
+              onKeyDown={(event) => handleTabKeyDown(event, index + 1)}
             />
           ))}
         </div>
       </div>
 
-      <div className="px-4 pt-4 pb-8 sm:px-6">
+      <div
+        id="menu-results"
+        role="tabpanel"
+        aria-live="polite"
+        className="px-4 pt-4 pb-8 sm:px-6"
+      >
         {isLoading ? (
           <MenuGridSkeleton />
         ) : filteredItems.length === 0 ? (
-          <p className="py-16 text-center text-neutral-400">No dishes found.</p>
+          <EmptyState
+            icon={SearchX}
+            title={t("menu.noResultsTitle")}
+            message={t("menu.noResultsMessage")}
+          />
         ) : (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {filteredItems.map((item) => (
@@ -94,38 +160,38 @@ export function MenuBrowser() {
   );
 }
 
-function CategoryChip({
-  label,
-  active,
-  onClick,
-}: {
-  label: string;
-  active: boolean;
-  onClick: () => void;
-}) {
+const CategoryChip = forwardRef<
+  HTMLButtonElement,
+  {
+    icon: LucideIcon;
+    label: string;
+    active: boolean;
+    onClick: () => void;
+    onKeyDown: (event: KeyboardEvent<HTMLButtonElement>) => void;
+  }
+>(function CategoryChip({ icon: Icon, label, active, onClick, onKeyDown }, ref) {
   return (
     <button
+      ref={ref}
+      role="tab"
+      aria-selected={active}
+      tabIndex={active ? 0 : -1}
       onClick={onClick}
-      className={`inline-flex shrink-0 items-center justify-center rounded-full border px-4 py-2 text-center text-sm font-semibold whitespace-nowrap transition active:scale-95 ${
+      onKeyDown={onKeyDown}
+      className={`inline-flex shrink-0 items-center gap-2 rounded-full border bg-surface px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors active:scale-95 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${
         active
-          ? "brand-gradient border-transparent text-white shadow-sm"
-          : "border-neutral-200 bg-white text-neutral-600 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-300"
+          ? "border-accent text-foreground"
+          : "border-border text-foreground-muted hover:border-foreground-muted/60 hover:text-foreground"
       }`}
     >
+      {/* Icon badge is always accent-secondary (turmeric) — selection state is
+          communicated by the chip's border + text color, not the badge, so
+          the two signals (category identity vs. "is this selected") stay
+          visually distinct. */}
+      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent-secondary/12 text-accent-secondary">
+        <Icon size={15} />
+      </span>
       {label}
     </button>
   );
-}
-
-function MenuGridSkeleton() {
-  return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-      {Array.from({ length: 8 }).map((_, index) => (
-        <div
-          key={index}
-          className="h-48 animate-pulse rounded-2xl bg-neutral-100 dark:bg-neutral-900"
-        />
-      ))}
-    </div>
-  );
-}
+});

@@ -46,10 +46,13 @@
     "title": "Menu",
     "searchPlaceholder": "Search dishes...",
     "allCategories": "All",
+    "categoryFilterLabel": "Filter by category",
     "outOfStock": "Out of Stock",
     "addToCart": "Add",
     "noBranchSelected": "No branch selected yet.",
-    "selectBranchCta": "Select a branch first"
+    "selectBranchCta": "Select a branch first",
+    "noResultsTitle": "No dishes found",
+    "noResultsMessage": "Try a different category or search term."
   },
   "cart": {
     "title": "Your Cart",

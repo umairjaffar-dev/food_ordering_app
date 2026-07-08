@@ -29,7 +29,7 @@ const MASTER_MENU_TEMPLATE: Omit<MenuItem, "id" | "branchId">[] = [
     imageUrl:
       "https://images.unsplash.com/photo-1626082927389-6cd097cee6a6?w=500",
     category: "BBQ",
-    isAvailable: true,
+    isAvailable: false,
   },
   {
     name: "Zinger Burger",
@@ -75,7 +75,7 @@ const MASTER_MENU_TEMPLATE: Omit<MenuItem, "id" | "branchId">[] = [
     imageUrl:
       "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?w=500",
     category: "RICE",
-    isAvailable: true,
+    isAvailable: false,
   },
   {
     name: "Soft Drink (500ml)",

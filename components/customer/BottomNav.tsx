@@ -27,7 +27,7 @@ export function BottomNav() {
 
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-20 border-t border-neutral-100 bg-white/95 backdrop-blur md:hidden dark:border-neutral-800 dark:bg-neutral-950/95"
+      className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-background/95 backdrop-blur md:hidden"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
       <ul className="mx-auto flex max-w-6xl items-stretch justify-between px-1">
@@ -38,21 +38,19 @@ export function BottomNav() {
               <Link
                 href={href}
                 className={`relative flex flex-col items-center gap-0.5 py-2.5 text-[11px] font-medium transition ${
-                  isActive ? "text-emerald-600 dark:text-emerald-400" : "text-neutral-400"
+                  isActive ? "text-accent" : "text-foreground-muted"
                 }`}
               >
                 <span className="relative">
                   <Icon size={22} strokeWidth={isActive ? 2.5 : 2} />
                   {!!badge && (
-                    <span className="absolute -end-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-emerald-600 px-1 text-[9px] font-semibold text-white">
+                    <span className="absolute -end-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[9px] font-semibold text-white">
                       {badge}
                     </span>
                   )}
                 </span>
                 {label}
-                {isActive && (
-                  <span className="absolute -top-px h-0.5 w-8 rounded-full bg-emerald-600" />
-                )}
+                {isActive && <span className="absolute -top-px h-0.5 w-8 rounded-full bg-accent" />}
               </Link>
             </li>
           );

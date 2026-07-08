@@ -1,7 +1,8 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
-import { Plus, Minus } from "lucide-react";
+import { Plus, Minus, UtensilsCrossed } from "lucide-react";
 import { useCartStore } from "@/store/cart-store";
 import { useTranslation, pickLocalized } from "@/lib/i18n";
 import type { MenuItem } from "@/types/menu";
@@ -10,38 +11,48 @@ import type { MenuItem } from "@/types/menu";
 export function MenuItemCard({ item }: { item: MenuItem }) {
   const { t, language } = useTranslation();
   const { items, addItem, updateQuantity } = useCartStore();
+  const [imageFailed, setImageFailed] = useState(false);
   const quantity =
     items.find((cartItem) => cartItem.menuItemId === item.id)?.quantity ?? 0;
+  const showImage = Boolean(item.imageUrl) && !imageFailed;
 
   return (
-    <div className="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-neutral-100 transition hover:-translate-y-0.5 hover:shadow-md dark:bg-neutral-900 dark:ring-neutral-800">
-      <div className="relative h-28 w-full bg-neutral-100 sm:h-32 dark:bg-neutral-800">
-        <Image
-          src={item.imageUrl}
-          alt={pickLocalized(language, item.name, item.nameUr)}
-          fill
-          className={`object-cover transition group-hover:scale-105 ${!item.isAvailable ? "opacity-50 grayscale" : ""}`}
-          sizes="(max-width: 768px) 50vw, 25vw"
-        />
+    <div className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-[0_4px_16px_-4px_rgba(0,0,0,0.55)] transition-all duration-200 hover:scale-[1.02] hover:shadow-[0_10px_28px_-6px_rgba(0,0,0,0.7)]">
+      <div className="relative aspect-4/3 w-full bg-background">
+        {showImage ? (
+          <Image
+            src={item.imageUrl}
+            alt={pickLocalized(language, item.name, item.nameUr)}
+            fill
+            className="object-cover"
+            sizes="(max-width: 768px) 50vw, 25vw"
+            onError={() => setImageFailed(true)}
+          />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center bg-background">
+            <UtensilsCrossed size={28} className="text-foreground-muted" />
+          </div>
+        )}
+
         {!item.isAvailable && (
-          <span className="absolute inset-s-2 top-2 rounded-full bg-neutral-900/80 px-2 py-0.5 text-[10px] font-semibold text-white">
-            {t("menu.outOfStock")}
-          </span>
+          <div className="absolute inset-0 flex items-center justify-center bg-black/60">
+            <span className="rounded-full border border-white/25 bg-black/40 px-3 py-1 text-[11px] font-semibold tracking-wide text-white uppercase backdrop-blur-sm">
+              {t("menu.outOfStock")}
+            </span>
+          </div>
         )}
       </div>
 
-      <div className="flex flex-1 flex-col gap-1 p-2.5 space-y-3">
-        <h3 className="text-sm font-semibold text-neutral-900 dark:text-white">
+      <div className="flex flex-1 flex-col gap-1 space-y-3 p-2.5">
+        <h3 className="text-sm font-semibold text-foreground">
           {pickLocalized(language, item.name, item.nameUr)}
         </h3>
-        <p className="text-xs text-neutral-400">
+        <p className="text-xs text-foreground-muted">
           {pickLocalized(language, item.description, item.descriptionUr)}
         </p>
 
         <div className="mt-1 flex items-center justify-between">
-          <span className="text-sm font-bold text-emerald-700 dark:text-emerald-400">
-            Rs. {item.price}
-          </span>
+          <span className="text-sm font-bold text-accent">Rs. {item.price}</span>
 
           {!item.isAvailable ? null : quantity === 0 ? (
             <button
@@ -52,20 +63,20 @@ export function MenuItemCard({ item }: { item: MenuItem }) {
               <Plus size={16} />
             </button>
           ) : (
-            <div className="flex items-center gap-1.5 rounded-full bg-emerald-50 px-1 py-0.5 dark:bg-emerald-950">
+            <div className="flex items-center gap-1.5 rounded-full border border-border bg-background px-1 py-0.5">
               <button
                 onClick={() => updateQuantity(item.id, quantity - 1)}
-                className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-emerald-700 shadow-sm transition active:scale-90 dark:bg-neutral-800 dark:text-emerald-400"
+                className="flex h-6 w-6 items-center justify-center rounded-full bg-surface text-foreground shadow-sm transition active:scale-90"
                 aria-label="Decrease quantity"
               >
                 <Minus size={13} />
               </button>
-              <span className="w-4 text-center text-xs font-bold text-emerald-800 dark:text-emerald-300">
+              <span className="w-4 text-center text-xs font-bold text-foreground">
                 {quantity}
               </span>
               <button
                 onClick={() => addItem(item)}
-                className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-emerald-700 shadow-sm transition active:scale-90 dark:bg-neutral-800 dark:text-emerald-400"
+                className="flex h-6 w-6 items-center justify-center rounded-full bg-surface text-foreground shadow-sm transition active:scale-90"
                 aria-label="Increase quantity"
               >
                 <Plus size={13} />

@@ -46,10 +46,13 @@
     "title": "مینو",
     "searchPlaceholder": "ڈشز تلاش کریں...",
     "allCategories": "تمام",
+    "categoryFilterLabel": "قسم کے مطابق فلٹر کریں",
     "outOfStock": "دستیاب نہیں",
     "addToCart": "شامل کریں",
     "noBranchSelected": "ابھی تک کوئی برانچ منتخب نہیں کی گئی۔",
-    "selectBranchCta": "پہلے برانچ منتخب کریں"
+    "selectBranchCta": "پہلے برانچ منتخب کریں",
+    "noResultsTitle": "کوئی ڈش نہیں ملی",
+    "noResultsMessage": "کوئی مختلف قسم یا تلاش کی اصطلاح آزمائیں۔"
   },
   "cart": {
     "title": "آپ کا کارٹ",
