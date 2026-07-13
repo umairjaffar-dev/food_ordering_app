@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Fraunces, Inter, Noto_Nastaliq_Urdu } from "next/font/google";
 import "./globals.css";
 import "leaflet/dist/leaflet.css";
@@ -47,6 +48,25 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <Providers>{children}</Providers>
+        <footer className="border-t border-border bg-background/95 px-4 py-3 sm:px-6">
+          <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3">
+            <p className="text-xs text-foreground-muted">Role access</p>
+            <nav className="flex items-center gap-2 text-sm">
+              <Link
+                href="/admin/login"
+                className="rounded-full border border-border bg-surface px-3 py-1.5 font-semibold text-foreground transition hover:border-accent/40 hover:text-accent"
+              >
+                Admin
+              </Link>
+              <Link
+                href="/super-admin/login"
+                className="rounded-full border border-border bg-surface px-3 py-1.5 font-semibold text-foreground transition hover:border-accent/40 hover:text-accent"
+              >
+                Super Admin
+              </Link>
+            </nav>
+          </div>
+        </footer>
       </body>
     </html>
   );

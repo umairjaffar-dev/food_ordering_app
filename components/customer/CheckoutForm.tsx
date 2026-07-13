@@ -17,7 +17,7 @@ const DELIVERY_FEE = 100;
 // rendering. `ssr: false` tells Next.js to only ever load this on the client.
 const LocationPickerMap = dynamic(
   () => import("@/components/shared/LocationPickerMap").then((mod) => mod.LocationPickerMap),
-  { ssr: false, loading: () => <div className="h-[280px] w-full rounded-xl bg-neutral-100 dark:bg-neutral-900" /> }
+  { ssr: false, loading: () => <div className="h-70 w-full rounded-xl bg-background" /> }
 );
 
 export function CheckoutForm() {
@@ -92,22 +92,21 @@ export function CheckoutForm() {
   }
 
   if (items.length === 0) {
-    return <p className="p-8 text-center text-neutral-500">{t("cart.empty")}</p>;
+    return <p className="p-8 text-center text-foreground-muted">{t("cart.empty")}</p>;
   }
 
   return (
-    <div className="mx-auto max-w-2xl p-4 sm:p-6">
-      <h1 className="mb-5 text-xl font-extrabold text-neutral-900 dark:text-white">
-        {t("checkout.title")}
-      </h1>
+    <div className="mx-auto w-full max-w-5xl p-4 sm:p-6">
+      <h1 className="text-h3 mb-5 text-foreground">{t("checkout.title")}</h1>
 
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-        <div className="flex flex-col gap-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-neutral-100 dark:bg-neutral-900 dark:ring-neutral-800">
+      <form onSubmit={handleSubmit} className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
+        <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-4">
           <Field label={t("checkout.customerName")} error={errors.customerName}>
             <input
               value={customerName}
               onChange={(e) => setCustomerName(e.target.value)}
-              className="w-full rounded-xl border border-neutral-200 px-4 py-2.5 text-sm outline-none transition focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 dark:border-neutral-700 dark:bg-neutral-800"
+                className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20"
             />
           </Field>
 
@@ -116,7 +115,7 @@ export function CheckoutForm() {
               value={customerPhone}
               onChange={(e) => setCustomerPhone(e.target.value)}
               placeholder="03001234567"
-              className="w-full rounded-xl border border-neutral-200 px-4 py-2.5 text-sm outline-none transition focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 dark:border-neutral-700 dark:bg-neutral-800"
+                className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground outline-none transition placeholder:text-foreground-muted focus:border-accent focus:ring-2 focus:ring-accent/20"
             />
           </Field>
 
@@ -125,87 +124,86 @@ export function CheckoutForm() {
               value={addressText}
               onChange={(e) => setAddressText(e.target.value)}
               rows={2}
-              className="w-full rounded-xl border border-neutral-200 px-4 py-2.5 text-sm outline-none transition focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 dark:border-neutral-700 dark:bg-neutral-800"
+                className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground outline-none transition placeholder:text-foreground-muted focus:border-accent focus:ring-2 focus:ring-accent/20"
             />
           </Field>
         </div>
 
-        <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-neutral-100 dark:bg-neutral-900 dark:ring-neutral-800">
-          <p className="mb-2 text-sm font-semibold text-neutral-700 dark:text-neutral-200">
-            {t("checkout.pinDrop")}
-          </p>
-          <LocationPickerMap
-            center={{ lat: branch?.lat ?? pin.lat, lng: branch?.lng ?? pin.lng }}
-            markerPosition={pin}
-            onPick={setPin}
-          />
-        </div>
+          <div className="rounded-2xl border border-border bg-surface p-4">
+            <p className="mb-2 text-sm font-semibold text-foreground">{t("checkout.pinDrop")}</p>
+            <LocationPickerMap
+              center={{ lat: branch?.lat ?? pin.lat, lng: branch?.lng ?? pin.lng }}
+              markerPosition={pin}
+              onPick={setPin}
+            />
+          </div>
 
-        <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-neutral-100 dark:bg-neutral-900 dark:ring-neutral-800">
-          <p className="mb-2 text-sm font-semibold text-neutral-700 dark:text-neutral-200">
-            {t("checkout.paymentMethod")}
-          </p>
-          <div className="flex flex-col gap-2">
-            <label
-              className={`flex items-center gap-2 rounded-xl border px-3 py-2.5 transition ${
-                paymentMethod === "COD"
-                  ? "border-emerald-400 bg-emerald-50 dark:bg-emerald-950"
-                  : "border-neutral-200 dark:border-neutral-700"
-              }`}
-            >
-              <input
-                type="radio"
-                checked={paymentMethod === "COD"}
-                onChange={() => setPaymentMethod("COD")}
-                className="accent-emerald-600"
-              />
-              <span className="text-sm font-medium">{t("checkout.cod")}</span>
-            </label>
-            <label className="flex items-center gap-2 rounded-xl border border-neutral-100 px-3 py-2.5 text-neutral-400 dark:border-neutral-800">
-              <input type="radio" disabled />
-              <span className="text-sm">
-                {t("checkout.card")}{" "}
-                <span className="text-xs">{t("checkout.cardComingSoon")}</span>
-              </span>
-            </label>
+          <div className="rounded-2xl border border-border bg-surface p-4">
+            <p className="mb-2 text-sm font-semibold text-foreground">
+              {t("checkout.paymentMethod")}
+            </p>
+            <div className="flex flex-col gap-2">
+              <label
+                className={`flex items-center gap-2 rounded-xl border px-3 py-2.5 transition ${
+                  paymentMethod === "COD"
+                    ? "border-accent bg-accent/10"
+                    : "border-border bg-background"
+                }`}
+              >
+                <input
+                  type="radio"
+                  checked={paymentMethod === "COD"}
+                  onChange={() => setPaymentMethod("COD")}
+                  className="accent-accent"
+                />
+                <span className="text-sm font-medium text-foreground">{t("checkout.cod")}</span>
+              </label>
+              <label className="flex items-center gap-2 rounded-xl border border-border bg-background px-3 py-2.5 text-foreground-muted">
+                <input type="radio" disabled />
+                <span className="text-sm">
+                  {t("checkout.card")}{" "}
+                  <span className="text-xs">{t("checkout.cardComingSoon")}</span>
+                </span>
+              </label>
+            </div>
           </div>
         </div>
 
-        <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-neutral-100 dark:bg-neutral-900 dark:ring-neutral-800">
-          <p className="mb-2 font-semibold text-neutral-700 dark:text-neutral-200">
+        <aside className="rounded-2xl border border-border bg-surface p-4 lg:sticky lg:top-[calc(var(--header-h)+1rem)] lg:h-fit">
+          <p className="mb-2 font-semibold text-foreground">
             {t("checkout.orderSummary")}
           </p>
-          <ul className="mb-3 flex flex-col gap-1 text-sm text-neutral-500">
+          <ul className="mb-3 flex flex-col gap-1 text-sm text-foreground-muted">
             {items.map((item) => (
-              <li key={item.menuItemId} className="flex justify-between">
-                <span>
+              <li key={item.menuItemId} className="flex items-start justify-between gap-3">
+                <span className="min-w-0 flex-1">
                   {pickLocalized(language, item.name, item.nameUr)} × {item.quantity}
                 </span>
-                <span>Rs. {item.price * item.quantity}</span>
+                <span className="shrink-0 whitespace-nowrap">Rs. {item.price * item.quantity}</span>
               </li>
             ))}
           </ul>
-          <div className="flex justify-between border-t border-neutral-100 pt-2 text-sm dark:border-neutral-800">
+          <div className="flex justify-between border-t border-border pt-2 text-sm text-foreground-muted">
             <span>{t("cart.subtotal")}</span>
-            <span>Rs. {subtotal}</span>
+            <span className="whitespace-nowrap">Rs. {subtotal}</span>
           </div>
-          <div className="flex justify-between text-sm">
+          <div className="flex justify-between text-sm text-foreground-muted">
             <span>{t("checkout.deliveryFee")}</span>
-            <span>Rs. {DELIVERY_FEE}</span>
+            <span className="whitespace-nowrap">Rs. {DELIVERY_FEE}</span>
           </div>
-          <div className="mt-1 flex justify-between border-t border-neutral-100 pt-2 font-bold text-neutral-900 dark:border-neutral-800 dark:text-white">
+          <div className="mt-1 flex justify-between border-t border-border pt-2 font-bold text-foreground">
             <span>{t("checkout.total")}</span>
-            <span>Rs. {total}</span>
+            <span className="whitespace-nowrap">Rs. {total}</span>
           </div>
-        </div>
 
-        <button
-          type="submit"
-          disabled={isSubmitting}
-          className="brand-gradient rounded-2xl py-3.5 font-bold text-white shadow-md shadow-emerald-200 transition active:scale-[0.98] disabled:opacity-50 dark:shadow-none"
-        >
-          {t("checkout.placeOrder")}
-        </button>
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="brand-gradient mt-4 w-full rounded-2xl py-3.5 font-bold text-white shadow-md shadow-black/30 transition active:scale-[0.98] disabled:opacity-50"
+          >
+            {t("checkout.placeOrder")}
+          </button>
+        </aside>
       </form>
     </div>
   );
@@ -222,9 +220,9 @@ function Field({
 }) {
   return (
     <label className="flex flex-col gap-1.5">
-      <span className="text-sm font-semibold text-neutral-700 dark:text-neutral-200">{label}</span>
+      <span className="text-sm font-semibold text-foreground">{label}</span>
       {children}
-      {error && <span className="text-sm text-red-600">{error}</span>}
+      {error && <span className="text-sm text-danger">{error}</span>}
     </label>
   );
 }
