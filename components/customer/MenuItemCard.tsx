@@ -43,7 +43,7 @@ export function MenuItemCard({ item }: { item: MenuItem }) {
         )}
       </div>
 
-      <div className="flex flex-1 flex-col gap-1 space-y-3 p-2.5">
+      <div className="flex flex-1 flex-col gap-3 p-2.5">
         <h3 className="text-sm font-semibold text-foreground">
           {pickLocalized(language, item.name, item.nameUr)}
         </h3>
@@ -51,7 +51,7 @@ export function MenuItemCard({ item }: { item: MenuItem }) {
           {pickLocalized(language, item.description, item.descriptionUr)}
         </p>
 
-        <div className="mt-1 flex items-center justify-between">
+        <div className="flex items-center justify-between">
           <span className="text-sm font-bold text-accent">Rs. {item.price}</span>
 
           {!item.isAvailable ? null : quantity === 0 ? (

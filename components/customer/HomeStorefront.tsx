@@ -14,12 +14,20 @@ import { EmptyState } from "@/components/shared/EmptyState";
 import { CATEGORY_ICONS } from "@/lib/category-icons";
 import type { MenuCategory } from "@/types/menu";
 
-const CATEGORIES: MenuCategory[] = ["BBQ", "FAST_FOOD", "DRINKS", "DESSERTS", "RICE"];
+const CATEGORIES: MenuCategory[] = [
+  "BBQ",
+  "FAST_FOOD",
+  "DRINKS",
+  "DESSERTS",
+  "RICE",
+];
 
 export function HomeStorefront() {
   const { t } = useTranslation();
   const selectedBranchId = useBranchStore((state) => state.selectedBranchId);
-  const selectedBranchName = useBranchStore((state) => state.selectedBranchName);
+  const selectedBranchName = useBranchStore(
+    (state) => state.selectedBranchName,
+  );
   const openBranchModal = useUiStore((state) => state.openBranchModal);
 
   const { data: items = [], isLoading } = useQuery({
@@ -42,36 +50,38 @@ export function HomeStorefront() {
   const popularItems = items.filter((item) => item.isAvailable).slice(0, 6);
 
   return (
-    <div className="mx-auto max-w-6xl">
+    <div className="mx-auto mt-4 flex max-w-6xl flex-col gap-6">
       {/* Hero */}
-      <section className="hero-glow relative mx-4 mt-4 overflow-hidden rounded-3xl border border-border px-6 py-8 sm:mx-6 sm:px-10 sm:py-12">
-        <div className="relative z-10 max-w-md">
-          <p className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-accent-secondary">
-            <MapPin size={14} /> {t("home.deliverFrom")} {selectedBranchName}
-          </p>
-          {/* Heading in the display font at its heaviest loaded weight (700)
-              vs. subtext at a noticeably smaller size + muted color — the
-              two together carry the visual hierarchy so the eye lands on
-              the heading first. */}
-          <h1 className="font-display text-2xl font-bold text-foreground sm:text-4xl">
-            {t("home.heroTitle")}
-          </h1>
-          <p className="mt-2 max-w-xs text-xs text-foreground-muted sm:text-sm">
-            {t("home.heroSubtitle")}
-          </p>
-          <Link
-            href="/menu"
-            className="brand-gradient mt-5 inline-flex items-center gap-1 rounded-full px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-black/30 transition-all duration-200 hover:scale-105 hover:shadow-lg hover:shadow-black/50 active:scale-95"
-          >
-            {t("home.viewFullMenu")} <ChevronRight size={16} />
-          </Link>
-        </div>
-        <GrillSkewerIllustration className="pointer-events-none absolute -inset-e-6 -top-6 h-40 w-40 rotate-6 text-accent-secondary opacity-15 select-none sm:h-56 sm:w-56" />
-      </section>
+      <section className="hero-glow relative mx-4 overflow-hidden rounded-3xl border border-border px-6 py-8 sm:mx-6 sm:px-10 sm:py-12">
+  <div className="relative z-10 flex w-full flex-col items-start gap-3 sm:gap-4">
+    <p className="flex items-center gap-1.5 text-xs font-semibold text-accent-secondary">
+      <MapPin size={14} /> {t("home.deliverFrom")} {selectedBranchName}
+    </p>
+
+    <h1 className="font-display text-3xl font-bold text-foreground sm:text-5xl">
+      {t("home.heroTitle")}
+    </h1>
+
+    <p className="text-sm text-foreground-muted sm:text-base">
+      {t("home.heroSubtitle")}
+    </p>
+
+    <Link
+      href="/menu"
+      className="brand-gradient inline-flex w-full items-center justify-center gap-1 rounded-full px-5 py-3 text-sm font-bold text-white shadow-md shadow-black/30 transition-all duration-200 hover:scale-[1.02] hover:shadow-lg hover:shadow-black/50 active:scale-95 sm:w-auto"
+    >
+      {t("home.viewFullMenu")} <ChevronRight size={16} />
+    </Link>
+  </div>
+
+  <GrillSkewerIllustration className="pointer-events-none absolute -inset-e-6 -top-6 h-40 w-40 rotate-6 text-accent-secondary opacity-15 select-none sm:h-56 sm:w-56" />
+</section>
 
       {/* Categories */}
-      <section className="mt-6 px-4 sm:px-6">
-        <h2 className="mb-3 text-base font-bold text-foreground">{t("home.categories")}</h2>
+      <section className="flex flex-col gap-3 px-4 sm:px-6">
+        <h2 className="text-base font-bold text-foreground">
+          {t("home.categories")}
+        </h2>
         {/* Plain links, not a stateful filter, so there's no "active" tab
             here (the concept doesn't apply on an entry-point page) — plain
             focusable <Link>s with a visible focus ring are enough for
@@ -101,10 +111,15 @@ export function HomeStorefront() {
 
       {/* Popular picks */}
       {(isLoading || popularItems.length > 0) && (
-        <section className="mt-6 px-4 pb-8 sm:px-6">
-          <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-base font-bold text-foreground">{t("home.popularPicks")}</h2>
-            <Link href="/menu" className="flex items-center text-sm font-medium text-accent">
+        <section className="flex flex-col gap-3 px-4 pb-8 sm:px-6">
+          <div className="flex items-center justify-between">
+            <h2 className="text-base font-bold text-foreground">
+              {t("home.popularPicks")}
+            </h2>
+            <Link
+              href="/menu"
+              className="flex items-center text-sm font-medium text-accent"
+            >
               {t("home.viewFullMenu")} <ChevronRight size={16} />
             </Link>
           </div>

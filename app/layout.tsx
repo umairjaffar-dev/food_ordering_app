@@ -31,7 +31,7 @@ const notoNastaliqUrdu = Noto_Nastaliq_Urdu({
 });
 
 export const metadata: Metadata = {
-  title: "Shah G Foods",
+  title: "Food Ordering App",
   description: "Multi-branch food ordering & delivery platform",
 };
 

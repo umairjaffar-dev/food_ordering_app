@@ -89,16 +89,16 @@ export function MenuBrowser() {
 
   return (
     <div className="mx-auto max-w-6xl">
-      <div className="sticky top-[var(--header-h)] z-10 border-b border-border bg-background/95 px-4 pt-4 pb-3 backdrop-blur sm:px-6">
-        <h1 className="text-h3 mb-3 text-foreground">{t("menu.title")}</h1>
+      <div className="sticky top-(--header-h) z-10 flex flex-col gap-3 border-b border-border bg-background/95 px-4 pt-4 pb-3 backdrop-blur sm:px-6">
+        <h1 className="text-h3 text-foreground">{t("menu.title")}</h1>
 
-        <div className="relative mb-3">
+        <div className="relative">
           <Search size={18} className="absolute top-1/2 inset-s-3 -translate-y-1/2 text-foreground-muted" />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t("menu.searchPlaceholder")}
-            className="w-full rounded-full border border-border bg-surface py-2.5 ps-10 pe-4 text-sm text-foreground outline-none transition placeholder:text-foreground-muted focus:border-accent focus:ring-2 focus:ring-accent/20 sm:max-w-sm"
+            className="w-full rounded-full border border-border bg-surface py-2.5 ps-10 pe-4 text-sm text-foreground outline-none transition placeholder:text-foreground-muted focus:border-accent focus:ring-2 focus:ring-accent/20"
           />
         </div>
 

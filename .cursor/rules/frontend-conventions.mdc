@@ -1,0 +1,38 @@
+---
+alwaysApply: true
+---
+# Layout & Spacing Conventions
+
+1. **Spacing between elements:** Use `gap-*` on flex/grid parents, or `space-y-*` /
+   `space-x-*` for stacked children. Do NOT use `mt-*` / `mb-*` / `ml-*` / `mr-*`
+   on sibling elements purely to create rhythm between them. Margin utilities
+   are only acceptable for a single element's spacing against something that
+   is NOT its sibling (e.g. spacing a component away from a page edge).
+
+2. **Width control:** Only the outermost/parent container of a section owns
+   `max-w-*` or `container`. Child elements use `w-full` or flex sizing —
+   never give an individual child its own `max-w-*` unless it is intentionally
+   narrower than its parent for a specific reason (e.g. an avatar image).
+
+3. **Positioning:** Any element using `absolute` MUST have an explicit
+   `relative` (or other positioned) class on its direct parent within the
+   SAME component. Never assume a positioned ancestor exists further up the
+   tree — declare it locally every time.
+
+4. **RTL / bilingual (EN/UR) safety:** This app switches `dir="rtl"` for
+   Urdu. Use Tailwind LOGICAL properties (`ms-*`, `me-*`, `ps-*`, `pe-*`,
+   `start-*`, `end-*`) instead of physical properties (`ml-*`, `mr-*`,
+   `pl-*`, `pr-*`, `left-*`, `right-*`) for anything that should visually
+   flip sides in RTL mode. Physical properties are only acceptable for
+   elements that must NEVER flip (e.g. a fixed decorative watermark).
+
+5. **Icons:** Use `react-icons` (Md set) exclusively. Do not import from
+   `lucide-react`.
+
+6. **Conditionals in JSX/logic:** Prefer `if/else` over ternaries used as
+   multi-branch expressions. A single simple inline ternary for one
+   conditional class or value is fine; anything more complex should be
+   `if/else`.
+
+When generating or editing any `.tsx` file, apply these rules automatically
+without needing to be reminded in the prompt.
